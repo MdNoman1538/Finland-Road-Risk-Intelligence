@@ -31,3 +31,21 @@ def test_engine_works_with_an_empty_extension_directory(tmp_path):
         engine.close()
 
     assert profile.total_accidents > 0
+
+
+def test_extension_directory_can_come_from_the_environment(tmp_path, monkeypatch):
+    # Hosts with a read-only home directory (Vercel) ship the extension inside the
+    # deployment and point ROAD_RISK_DUCKDB_EXTENSIONS at it; see deploy/vercel/.
+    from src.core import db
+
+    seen = {}
+
+    def fake_connect(path, read_only, config):
+        seen.update(config)
+        raise RuntimeError("stop before opening anything")
+
+    monkeypatch.setenv("ROAD_RISK_DUCKDB_EXTENSIONS", str(tmp_path))
+    monkeypatch.setattr(db.duckdb, "connect", fake_connect)
+    with pytest.raises(RuntimeError):
+        db.connect_spatial(tmp_path / "x.duckdb")
+    assert seen == {"extension_directory": str(tmp_path)}
