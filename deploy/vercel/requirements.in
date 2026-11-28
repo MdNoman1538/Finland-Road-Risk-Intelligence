@@ -1,0 +1,6 @@
+# Only what the API imports (src/api, src/scoring, src/i18n, src/core). Compiled with the main
+# lock as constraints, so versions match Render exactly; regenerate, never edit requirements.txt:
+#   uv pip compile requirements.in -c ../../requirements.txt -o requirements.txt --python-version 3.12 --python-platform x86_64-unknown-linux-gnu
+duckdb
+fastapi
+pydantic

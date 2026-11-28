@@ -1,0 +1,5 @@
+# Created by build.py (copies and downloads; the sources of truth live elsewhere)
+src/
+data/
+duckdb_extensions/
+.vercel/

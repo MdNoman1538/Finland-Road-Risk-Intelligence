@@ -5,6 +5,7 @@ Why this module exists: DuckDB extensions are stored per DuckDB version
 server and after every DuckDB upgrade. Every connection must INSTALL before LOAD.
 """
 
+import os
 from pathlib import Path
 
 import duckdb
@@ -27,6 +28,10 @@ def connect_spatial(
     and not installed), this raises instead of failing later on the first spatial query.
     """
     config: dict[str, str] = {}
+    if extension_directory is None and os.environ.get("ROAD_RISK_DUCKDB_EXTENSIONS"):
+        # Hosts with a read-only home directory (Vercel) ship the extension inside the
+        # deployment and point here; see deploy/vercel/README.md.
+        extension_directory = Path(os.environ["ROAD_RISK_DUCKDB_EXTENSIONS"])
     if extension_directory is not None:
         config["extension_directory"] = str(extension_directory)
 
