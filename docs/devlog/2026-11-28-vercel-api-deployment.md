@@ -39,3 +39,17 @@ build machine's platform (linux x86_64, the same as the runtime), and that path 
 
 - Whether to retire the Render API once Vercel has run for a while (an ADR then).
 - The learning site needs a tool card for Vercel at the next sync.
+
+## The dashboard on Streamlit Community Cloud
+
+Vercel cannot run Streamlit: it needs a long-running server and a WebSocket per browser. The owner
+chose **Streamlit Community Cloud** for the dashboard. Community Cloud has no build step and no
+`PYTHONPATH` setting, so `streamlit_app.py` (the root file name Community Cloud looks for first) puts
+the repository on `sys.path`, fetches the pinned database once per server (`st.cache_resource`, so two
+first visitors don't both download), and runs `src/ui/app.py` unchanged.
+
+Measured from a clean worktree (no database, no `PYTHONPATH`): the database downloaded on first
+start (42,479,616 bytes, as pinned), and `AppTest` ran the dashboard with no exceptions, showing the
+Oulu default at 57.8 / 100, HIGH, 95 crashes. `tests/test_dashboard.py::test_streamlit_cloud_entrypoint_runs_the_dashboard`
+keeps it covered. Dead end: headless Chrome's `--dump-dom` doesn't wait for Streamlit's WebSocket, so
+it showed an empty page even though the app worked. `AppTest` is the right tool for this check.

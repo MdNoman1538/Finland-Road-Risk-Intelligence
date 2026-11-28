@@ -26,3 +26,12 @@ def test_dashboard_switches_to_finnish():
 
     assert not at.exception, [e.value for e in at.exception]
     assert "Riskitaso" in [m.label for m in at.metric]
+
+
+def test_streamlit_cloud_entrypoint_runs_the_dashboard():
+    # streamlit_app.py is what Streamlit Community Cloud runs (no PYTHONPATH, no build step).
+    entry = str(Path(__file__).resolve().parents[1] / "streamlit_app.py")
+    at = AppTest.from_file(entry, default_timeout=60).run()
+
+    assert not at.exception, [e.value for e in at.exception]
+    assert "Normalized Risk Score" in [m.label for m in at.metric]

@@ -37,6 +37,11 @@ Requires [uv](https://docs.astral.sh/uv/) (`brew install uv`).
 5. Run the checks (same as CI):
    `uv run ruff check . && uv run pytest`
 
+## Hosting
+
+- **Dashboard:** Streamlit Community Cloud, main file `streamlit_app.py`, Python 3.12. It fetches the pinned database on first start. Render (`render.yaml`) also works.
+- **API:** Vercel, root directory `deploy/vercel` (see its README), or Render.
+
 ## Architecture
 
 One job per module (`core`, `ingestion`, `scoring`, `i18n`, `api`, `ui`). See [docs/architecture.md](docs/architecture.md).
