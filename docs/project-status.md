@@ -22,7 +22,7 @@ The goal is an **in-car, real-time, context-aware alert system**. Measured again
 | Dashboard | [src/ui/app.py](../src/ui/app.py) | Region and municipality dropdowns, top-10 hotspots on a 250 m grid, click-to-evaluate map, winter and road-user filters. | **Keep as a dev / analysis / demo tool.** It is not the in-car interface. | Phases 2, 5 (drive-replay simulator) |
 | Translations | [src/i18n/translator.py](../src/i18n/translator.py) | Finnish → English labels for severity, surface, lighting, vehicle and ~75 crash types. | **Keep.** Later also feeds the LLM's Finnish/English output. | — |
 | Helper scripts | `scripts/exploration/` | One-off exploration scripts, moved out of `src/` ([ADR-0006](decisions/0006-module-architecture.md)); empty `init_db.py` deleted. | Keep as scripts; turn the useful checks into data-quality tests in Phase 1. | Phase 1 |
-| Deployment | [render.yaml](../render.yaml) | Two free Render services (dashboard + API). The API can also run on Vercel ([deploy/vercel/](../deploy/vercel/README.md), rehearsed locally 2026-11-28; the dashboard cannot). | Fine for a portfolio demo. Not the product deployment. | Phase 0 |
+| Deployment | [render.yaml](../render.yaml) | Two free Render services (dashboard + API). The API also runs on Vercel ([deploy/vercel/](../deploy/vercel/README.md)), and the dashboard on Streamlit Community Cloud (`streamlit_app.py`), both added 2026-11-28. | Fine for a portfolio demo. Not the product deployment. | Phase 0 |
 
 ## 2. Data inventory (verified)
 
